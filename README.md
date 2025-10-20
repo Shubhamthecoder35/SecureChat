@@ -215,10 +215,19 @@ SecureChat/
 ├─ run_client.py             # Start chat client
 ├─ requirements.txt          # Python dependencies
 ├─ .env.example              # Copy to .env to override host/port
+├─ CLOUD_DEPLOYMENT.md       # Guide for cloud/network deployment
 ├─ .gitignore
 ├─ .editorconfig
 └─ .vscode/settings.json
 ```
+
+## 🔒 Security Features
+
+- ✅ **End-to-End Encryption** - AES-128 EAX mode
+- ✅ **Hybrid Cryptography** - RSA for key exchange, AES for messages
+- ✅ **Message Integrity** - HMAC-SHA256 verification
+- ✅ **IP Whitelisting** - Restrict connections to specific IPs
+- ✅ **Connection Timeout** - Auto-disconnect after inactivity
 
 ## 🧰 Setup
 
@@ -239,6 +248,9 @@ pip install -r requirements.txt
 ```powershell
 Copy-Item .env.example .env
 # then edit .env to change SECURECHAT_HOST or SECURECHAT_PORT
+# For security settings, see .env.example for:
+# - ALLOWED_IPS (comma-separated list of allowed client IPs)
+# - CONNECTION_TIMEOUT (seconds of inactivity before disconnect)
 ```
 
 ## ▶️ Run
@@ -258,6 +270,14 @@ python run_client.py
 ```
 
 Type messages in either window. Each packet uses AES(EAX) for confidentiality + integrity tag, and an additional HMAC over plaintext for explicit integrity/authentication demo as described above.
+
+## ☁️ Cloud/Network Deployment
+
+For deploying SecureChat over a network or cloud shell, see **[CLOUD_DEPLOYMENT.md](CLOUD_DEPLOYMENT.md)** for:
+- IP whitelisting configuration
+- Connection timeout setup
+- Cloud shell deployment steps
+- Security considerations and limitations
 
 ## ⚠️ Notes
 
